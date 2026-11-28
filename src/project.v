@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 2024 Your Name
+ * Black-box interface of the hardened controller for Tiny Tapeout.
  * SPDX-License-Identifier: Apache-2.0
  */
 
 `default_nettype none
 
-module tt_um_example (
+module tt_um_cdbn_psu (
     input  wire       VGND,
     input  wire       VDPWR,    // 1.8v power supply
 //    input  wire       VAPWR,    // 3.3v power supply
