@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Your Name
+ * Black-box interface of the hardened controller for Tiny Tapeout.
  * SPDX-License-Identifier: Apache-2.0
  */
 

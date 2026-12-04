@@ -1,66 +1,47 @@
 # Tiny Tapeout project information
 project:
-  title:        "USB-C PD bench PSU controller"      # Project title
-  author:       "Blake N., Calvin D."      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  "4-switch buck-boost CV/CC controller with on-chip SAR ADC feedback"      # One line description of what your project does
-  language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
-  clock_hz:     50000000       # Clock frequency in Hz (or 0 if not applicable)
-
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "2x2"          # Valid values for analog projects: 1x2, 2x2
-
-  # How many analog pins does your project use?
-  analog_pins: 2        # Valid values: 0 to 6
-  uses_vapwr: false       # Set to true if your project uses second analog power supply (VAPWR) in addition to 1.8V (VDPWR)
-
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_cdbn_psu"
-
-  # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
-  source_files:        
-    - "project.v"
-
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+  title: USB-C PD bench PSU controller
+  author: Blake N., Calvin D.
+  discord: ''
+  description: Firmware-controlled four-switch buck-boost power supply controller
+    with on-chip voltage sensing
+  language: VHDL
+  clock_hz: 50000000
+  tiles: 2x2
+  analog_pins: 2
+  uses_vapwr: false
+  top_module: tt_um_cdbn_psu
+  source_files:
+  - project.v
 pinout:
-  # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
-  ui[4]: ""
-  ui[5]: ""
-  ui[6]: ""
-  ui[7]: ""
-
-  # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
-
-  # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
-  uio[7]: ""
-
-  # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
-  ua[0]: ""
-  ua[1]: ""
-  ua[2]: ""
-  ua[3]: ""
-  ua[4]: ""
-  ua[5]: ""
-
-# Do not change!
+  ui[0]: Host SPI clock
+  ui[1]: Host SPI chip select, active low
+  ui[2]: Host SPI MOSI
+  ui[3]: External ADC MISO
+  ui[4]: Hardware overcurrent input, active low
+  ui[5]: External comparator input, readable in RAW_IN
+  ui[6]: Hardware kill input, active low
+  ui[7]: Test input, readable in RAW_IN
+  uo[0]: Host SPI MISO
+  uo[1]: Q1 buck high-side gate command
+  uo[2]: Q2 buck low-side gate command
+  uo[3]: Q3 boost low-side gate command
+  uo[4]: Q4 boost high-side gate command
+  uo[5]: External ADC SPI clock
+  uo[6]: External ADC chip select, active low
+  uo[7]: Fault indicator, active low
+  uio[0]: External ADC MOSI (output)
+  uio[1]: SAR clock (output)
+  uio[2]: Raw SAR DONE (output)
+  uio[3]: SAR result valid pulse (output)
+  uio[4]: ADC sample strobe (output)
+  uio[5]: PWM period end (output)
+  uio[6]: External ADC frame complete (output)
+  uio[7]: CTRL.enable readback (output)
+  ua[0]: Voltage sense, sampled by the on-chip SAR
+  ua[1]: Secondary analog input, wired but unselected
+  ua[2]: ''
+  ua[3]: ''
+  ua[4]: ''
+  ua[5]: ''
 yaml_version: 6
